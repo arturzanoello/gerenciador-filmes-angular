@@ -1,3 +1,6 @@
+@let email = loginForm.email();
+@let password = loginForm.password();
+
 <!-- Formulário de Login do Usuário -->
 <div class="space-y-8">
   <div>
@@ -10,26 +13,47 @@
     >
       <img src="images/email.svg" class="w-5 h-5 mr-3 opacity-50" />
       <input
+        [field]="loginForm.email"
         placeholder="E-mail"
         class="bg-transparent outline-none text-white w-full placeholder-gray-500"
       />
     </div>
+
+    @if(email.touched() && email.invalid()){
+      <p class="text-sm font-bold text-red-400">{{ email.errors()[0].message }}</p>
+    }
+
 
     <div
       class="flex items-center bg-[#202024] rounded-lg border border-transparent focus-within:border-purple-700 transition px-4 py-3"
     >
       <img src="images/password.svg" class="w-5 h-5 mr-3 opacity-50" />
       <input
+        [field]="loginForm.password"
         placeholder="Senha"
         type="password"
         class="bg-transparent outline-none text-white w-full placeholder-gray-500"
       />
     </div>
+
+    @if(password.touched() && password.invalid()){
+      <p class="text-sm font-bold text-red-400">{{ password.errors()[0].message }}</p>
+    }
+
   </div>
 
   <button
-    class="w-full bg-purple-800 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition duration-200 cursor-pointer"
+    class="w-full bg-purple-800 hover:bg-purple-700 text-white font-bold py-3 rounded-lg transition duration-200 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:bg-purple-800"
+    [disabled]="loginResource.isLoading() || loginForm().invalid()"
+    (click)="login()"
   >
     Entrar
   </button>
+
+  @if(loginError()) {
+    <p class="text-sm font-bold text-red-400">{{ loginError() }}</p>
+  } @else {
+    <p class="text-sm font-bold text-red-400">&nbsp;</p>
+  }
+
 </div>
