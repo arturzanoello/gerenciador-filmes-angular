@@ -58,5 +58,17 @@
     "name": "Felipe",
     "email": "fe@teee.com",
     "password": "felipe098"
+  },
+  {
+    "id": 1797424947689,
+    "name": "Artur Angular",
+    "email": "artur@teste.com",
+    "password": "123"
+  },
+  {
+    "id": 1797448587566,
+    "name": "artur",
+    "email": "artura@teste.com",
+    "password": "teste123"
   }
 ]
