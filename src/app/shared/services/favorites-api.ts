@@ -3,6 +3,7 @@ import { inject, Injectable } from '@angular/core';
 import { MoviesListResponse } from '../types/movies-list';
 import { IMovieToFavoriteSuccessResponse } from '../models/movie-to-favorite-success-response';
 import { map, Observable } from 'rxjs';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root',
@@ -11,18 +12,18 @@ export class FavoritesApi {
   private readonly _httpClient = inject(HttpClient);
 
   getFavorites() {
-    return this._httpClient.get<MoviesListResponse>('http://localhost:3000/favorites');
+    return this._httpClient.get<MoviesListResponse>(environment.baseUrl + '/favorites');
   }
 
   addMovieToFavorites(movieId: number) {
     return this._httpClient.post<IMovieToFavoriteSuccessResponse>(
-      'http://localhost:3000/favorites/' + movieId,
+      environment.baseUrl + '/favorites/' + movieId,
       {},
     );
   }
 
   removeMovieFromFavorites(movieId: number) {
-    return this._httpClient.delete<void>('http://localhost:3000/favorites/' + movieId);
+    return this._httpClient.delete<void>(environment.baseUrl + '/favorites/' + movieId);
   }
 
   isMovieInFavorites(movieId: number) {
