@@ -16,4 +16,17 @@ export class MoviesApi {
   getMovieDetails(id: number) {
     return this._httpClient.get<IMovieResponse>('http://localhost:3000/movies/' + id);
   }
+
+  rateMovie(movieId: number, rating: number) {
+    return this._httpClient.post<IMovieResponse>(
+      'http://localhost:3000/movies/' + movieId + '/rate',
+      {
+        rating,
+      },
+    );
+  }
+
+  createMovie(movieData: FormData) {
+    return this._httpClient.post<IMovieResponse>('http://localhost:3000/movies', movieData);
+  }
 }
